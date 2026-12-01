@@ -77,3 +77,18 @@ if [ -f "$SRC/assets/cbc/events.json" ]; then
     --cache-control "no-cache" \
     --no-progress
 fi
+
+# Crawlers should revalidate these instead of caching them for a year.
+if [ -f "$SRC/robots.txt" ]; then
+  aws s3 cp "$SRC/robots.txt" "s3://$BUCKET/robots.txt" \
+    --content-type "text/plain; charset=utf-8" \
+    --cache-control "no-cache" \
+    --no-progress
+fi
+
+if [ -f "$SRC/sitemap.xml" ]; then
+  aws s3 cp "$SRC/sitemap.xml" "s3://$BUCKET/sitemap.xml" \
+    --content-type "application/xml; charset=utf-8" \
+    --cache-control "no-cache" \
+    --no-progress
+fi
